@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James M. Doyle — Construction Operations &amp; Field-to-Office Portfolio</title>
+<style>
+  :root {
+    --bg: #0b1120; --surface: #111827; --card: #1e293b; --border: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --accent: #ea580c; --blue: #0284c7; --green: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 36px 20px 30px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px;
+    text-transform: uppercase; color: #fdba74; background: rgba(234,88,12,0.16);
+    border: 1px solid rgba(234,88,12,0.45); padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.3px; }
+  .lead { font-size: 16px; color: #cbd5e1; max-width: 820px; margin: 0 0 18px; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; font-size: 13.5px; color: #e2e8f0; }
+  .contact-pill {
+    background: #0f172a; border: 1px solid var(--border); padding: 6px 12px;
+    border-radius: 8px; text-decoration: none; color: #e2e8f0; font-weight: 600;
+  }
+  .contact-pill strong { color: #38bdf8; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px; margin-top: 16px;
+  }
+  .stat {
+    background: rgba(15,23,42,0.85); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .stat .k { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 800; letter-spacing: 0.5px; }
+  .stat .v { font-size: 15.5px; font-weight: 800; color: #fff; margin-top: 3px; }
+  main { padding: 28px 20px 56px; }
+  h2 { font-size: 20px; margin: 0 0 6px; color: #fff; }
+  .sec-sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card.featured { border-color: var(--green); box-shadow: 0 0 0 1px rgba(16,185,129,0.25); }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 5px; margin-bottom: 10px;
+  }
+  .t-grn { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid #10b981; }
+  .t-ora { background: rgba(234,88,12,0.18); color: #fdba74; border: 1px solid #ea580c; }
+  .t-blu { background: rgba(2,132,199,0.20); color: #7dd3fc; border: 1px solid #0284c7; }
+  .t-slt { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid #64748b; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; color: #fff; }
+  .card p { margin: 0 0 12px; font-size: 13.5px; color: #cbd5e1; }
+  .card ul { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: #94a3b8; }
+  .card li { margin-bottom: 5px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 13px;
+    padding: 10px 14px; border-radius: 8px; color: #fff; background: var(--accent);
+  }
+  .btn.grn { background: var(--green); color: #022c22; }
+  .btn.blu { background: var(--blue); }
+  .btn.ghost { background: #0f172a; border: 1px solid var(--border); color: #e2e8f0; }
+  .workflow {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 28px;
+  }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .step {
+    background: #0b1120; border: 1px solid var(--border); border-radius: 9px; padding: 13px;
+  }
+  .step .num { font-size: 11px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.6px; }
+  .step h4 { margin: 4px 0 6px; font-size: 14.5px; color: #fff; }
+  .step p { margin: 0; font-size: 12.5px; color: #94a3b8; }
+  .notice {
+    background: #0f172a; border-left: 4px solid var(--blue); border-radius: 8px;
+    padding: 14px 16px; font-size: 13px; color: #cbd5e1; margin-bottom: 24px;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 20px; text-align: center;
+    font-size: 12.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Construction Operations &amp; Field-to-Office Systems</div>
+    <h1>James M. Doyle</h1>
+    <p class="lead">
+      Union Journeyman Carpenter (15+ years residential &amp; commercial construction, zero major safety incidents) and former framing business owner building practical field apps, job-costing dashboards, and Procore/Bluebeam workflows that connect jobsites directly to the office.
+    </p>
+    <div class="contact-row">
+      <span class="contact-pill"><strong>Location:</strong> Weston, WI (Local Central WI / Travel / Remote)</span>
+      <a class="contact-pill" href="tel:6084170678"><strong>Phone:</strong> 608-417-0678</a>
+      <a class="contact-pill" href="mailto:james.doyle6@snhu.edu"><strong>Email:</strong> james.doyle6@snhu.edu</a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="k">Field Leadership</div>
+        <div class="v">15+ Yrs · Zero Major Safety Incidents</div>
+      </div>
+      <div class="stat">
+        <div class="k">Union Standing</div>
+        <div class="v">UBC Local 1781 Journeyman (NMRCC)</div>
+      </div>
+      <div class="stat">
+        <div class="k">Business Ownership</div>
+        <div class="v">Doyle's Contracting LLC (2015–2021, 100+ Builds)</div>
+      </div>
+      <div class="stat">
+        <div class="k">Education Roadmap</div>
+        <div class="v">SNHU B.S. IT — Data Analytics (3.61 GPA, 2029)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2>Live Interactive Construction Apps (Click &amp; Test Directly — No Setup Needed)</h2>
+  <p class="sec-sub">Built to run on a foreman's phone in the field and on a PM or controller's screen in the office.</p>
+
+  <div class="cards">
+    <article class="card featured">
+      <div>
+        <span class="tag t-grn">App 1 · Personnel, Schedule &amp; Office Hub</span>
+        <h3>Crew Command &amp; Corporate Office Hub</h3>
+        <p>Unifies a 15–30 man framing &amp; commercial crew with daily field roll call, weekly overtime alerts, equipment ticket enforcement, material-blocked schedule gates, and burdened job costing.</p>
+        <ul>
+          <li><strong>Mobile Foreman PWA:</strong> One-tap Roll Call (On Site / Late / Moved / Out), pod dispatch, % complete sliders, and EOD daily report export.</li>
+          <li><strong>Corporate Office Dashboard:</strong> Earned-vs-actual hours (CPI), 1.28x burdened labor by Cost Code, and 1-click QuickBooks Payroll CSV.</li>
+          <li><strong>Enterprise Sync:</strong> Generates Procore REST v1.0 payloads (Manpower, Timecards, Delay Logs) and Bluebeam Markups status CSV.</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn grn" href="https://jimboskipe.github.io/crew-command-office/office.html" target="_blank">Open Office Dashboard &rarr;</a>
+        <a class="btn ghost" href="https://jimboskipe.github.io/crew-command-office/" target="_blank">Mobile Foreman App</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag t-ora">App 2 · Blueprint &amp; Pre-Staging</span>
+        <h3>Framing Factory Planner</h3>
+        <p>Digital reconstruction of the paper pre-staging, layout, and bidding system developed across 100+ residential &amp; custom homes at Doyle's Contracting LLC (2015–2021).</p>
+        <ul>
+          <li><strong>Left-End "X and Go" Pull Sheets:</strong> Exact stud pulls, order-verified door/window openings, and on-deck partition channels with 1/8" locked kitchen/bath tolerances.</li>
+          <li><strong>Cut Bench &amp; Stairs:</strong> Grouped header/shoulder batches and plan-vs-field stair stringer calculator.</li>
+          <li><strong>Bidding Tiers:</strong> Breaks work into 1-Man Solo, 2-Man Team, and Full-Crew lifts with LIFO yard staging maps.</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://jimboskipe.github.io/framing-factory-planner/" target="_blank">Open Live Crew App &rarr;</a>
+        <a class="btn ghost" href="https://github.com/Jimboskipe/framing-factory-planner" target="_blank">View Source</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag t-blu">App 3 · Material Logistics &amp; 4-Gate QC</span>
+        <h3>15-Story High-Rise Window Tracker</h3>
+        <p>Tracks 468 commercial window units from flatbed unload at a 2,000 sq ft sorting warehouse through floor staging, set crew, caulk/drywall-ready prep, and 3-stage foreman verification to GC turnover.</p>
+        <ul>
+          <li><strong>Warehouse Layout:</strong> Two 1,000 sq ft rooms (Inbound vs. Weekly Dispatch) on 9' O.C. rows, max 8 pallets deep for clean forklift picks.</li>
+          <li><strong>4-Gate Field Checklists:</strong> Warehouse &rarr; Set &rarr; Caulk/Drywall-Ready &rarr; Foreman 1st/2nd/3rd Final Verify before GC hand-in.</li>
+          <li><strong>Reconciliation:</strong> Automated unit-count checks ensure zero lost pallets between warehouse and tower floors.</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn blu" href="https://jimboskipe.github.io/highrise-window-tracker/" target="_blank">Open Foreman Tracker &rarr;</a>
+        <a class="btn ghost" href="https://github.com/Jimboskipe/highrise-window-tracker" target="_blank">View Source</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag t-slt">Data &amp; Operations Analytics</span>
+        <h3>NYC Dept. of Buildings — Ops Control Tower</h3>
+        <p>Production-style SQL and Python operations analytics pipeline built on 5,000 real NYC Department of Buildings 311 service requests.</p>
+        <ul>
+          <li><strong>Staging-to-Mart SQL:</strong> Cleans raw municipal building records, flags missing/invalid rows, and builds exception queues.</li>
+          <li><strong>SLA &amp; Backlog KPIs:</strong> Tracks median &amp; P90 time-to-close, open backlog aging, and row-level reconciliation checks.</li>
+          <li><strong>Ops Runbook:</strong> Written triage and escalation playbook built for operations analysts and project coordinators.</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://github.com/Jimboskipe/ops-control-tower" target="_blank">Open Repo &amp; Runbook &rarr;</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="workflow">
+    <h2>How the Suite Connects With Bluebeam Revu, Procore &amp; QuickBooks</h2>
+    <p class="sec-sub" style="margin-bottom:0">Designed to complement — not replace — the enterprise tools General Contractors already run.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">Step 1 · Plans &amp; Takeoffs</div>
+        <h4>Bluebeam Revu &rarr; Field Apps</h4>
+        <p>PDF plan markups (Wall IDs, Window Tags, Punch Pins) export as Markups Summary CSV into Framing Factory &amp; Window Tracker.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 2 · Morning Dispatch</div>
+        <h4>Crew Command Mobile PWA</h4>
+        <p>Foremen run Roll Call, check OT warnings (&ge;36h) &amp; SkyTrak/Lift tickets, and verify Material Gates before sending crews to a zone.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 3 · End-of-Day Sync</div>
+        <h4>Corporate Office Dashboard</h4>
+        <p>Daily hours roll up into 1.28x burdened labor by Cost Code and Earned-vs-Actual variance with 1-click QuickBooks Payroll CSV.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 4 · GC Reporting</div>
+        <h4>Procore API &amp; Bluebeam Return</h4>
+        <p>Exports Procore REST v1.0 payloads (Manpower, Timecards, Delay Logs) and pushes Completed/Hold statuses back to Bluebeam.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Prototype &amp; Background Note:</strong> These interactive apps are digital prototypes of the field pre-staging, window-logistics, and crew-tracking workflows I developed across 15+ years in residential and commercial carpentry (including 6+ years running Doyle's Contracting LLC, 2015–2021, and commercial high-rise fieldwork in Madison, WI). Built with Python, SQL, and Progressive Web Apps while completing my B.S. in Information Technologies — Data Analytics at SNHU (3.61 GPA, Expected 2029; Planned M.S. in Construction Management &amp; Computer Science, Target 2031).
+  </div>
+</main>
+
+<footer>
+  James M. Doyle · Weston, WI · 608-417-0678 · james.doyle6@snhu.edu · UBC Carpenters &amp; Industrial Local 1781 (NMRCC)
+</footer>
+
+</body>
+</html>
